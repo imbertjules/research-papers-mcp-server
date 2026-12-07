@@ -1,0 +1,26 @@
+{
+    "actorSpecification": 1,
+    "name": "research-papers-mcp-server",
+    "title": "Research MCP Server: PubMed, arXiv & ClinicalTrials",
+    "description": "MCP server that gives AI agents PubMed papers with abstracts, arXiv preprints and ClinicalTrials.gov studies.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": true,
+    "inputSchema": {
+        "title": "Actor input schema",
+        "description": "This MCP server takes no input when used through /mcp. The selfTest field is only for health checks.",
+        "type": "object",
+        "schemaVersion": 1,
+        "properties": {
+            "selfTest": {
+                "title": "Self-test query",
+                "type": "string",
+                "editor": "textfield",
+                "description": "Health check only: one query run once against PubMed, arXiv and ClinicalTrials.gov, results go to the dataset. Leave empty for normal MCP use."
+            }
+        },
+        "required": []
+    },
+    "dockerfile": "../Dockerfile",
+    "webServerMcpPath": "/mcp"
+}

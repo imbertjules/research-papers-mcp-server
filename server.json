@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.imbertjules/research-papers-mcp-server",
+  "description": "MCP server giving AI agents PubMed, arXiv and ClinicalTrials.gov search with real citations.",
+  "repository": {
+    "url": "https://github.com/imbertjules/research-papers-mcp-server",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://capable-coach--research-papers-mcp-server.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <your Apify API token>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

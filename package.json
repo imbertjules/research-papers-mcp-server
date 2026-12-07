@@ -1,0 +1,24 @@
+{
+  "name": "research-papers-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server giving AI agents PubMed, arXiv and ClinicalTrials.gov search with real citations.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "start:prod": "node dist/main.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.5",
+    "express": "^5.1.0",
+    "cors": "^2.8.5",
+    "zod": "^3.25.76",
+    "apify": "^3.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/express": "^5.0.2",
+    "@types/cors": "^2.8.13",
+    "typescript": "^5.9.0"
+  }
+}

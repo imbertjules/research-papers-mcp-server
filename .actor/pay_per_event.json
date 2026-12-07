@@ -1,0 +1,12 @@
+{
+    "paper": {
+        "eventTitle": "Paper returned",
+        "eventDescription": "One PubMed paper or arXiv preprint returned.",
+        "eventPriceUsd": 0.002
+    },
+    "clinical-trial": {
+        "eventTitle": "Clinical trial returned",
+        "eventDescription": "One ClinicalTrials.gov study returned.",
+        "eventPriceUsd": 0.002
+    }
+}
