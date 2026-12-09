@@ -1,6 +1,6 @@
-# Serveur MCP Recherche : PubMed, arXiv & ClinicalTrials.gov
+# Serveur MCP de recherche : PubMed, arXiv et ClinicalTrials.gov
 
-Offrez à votre agent IA (Claude, ChatGPT, Cursor ou tout client MCP) un **accès direct à la littérature scientifique** : articles PubMed avec résumés complets et termes MeSH, prépublications arXiv avec liens PDF, et études ClinicalTrials.gov. Conçu pour les revues de littérature, la vérification des preuves, la veille concurrentielle en pharma et biotech, et les assistants de recherche IA.
+Offrez à votre agent IA (Claude, ChatGPT, Cursor ou tout client MCP) un **accès direct à la littérature scientifique** : articles PubMed avec résumés complets et termes MeSH, preprints arXiv avec liens PDF, et études ClinicalTrials.gov. Conçu pour les revues de littérature, la vérification des données probantes, la veille concurrentielle en pharma et biotech, et les assistants de recherche IA.
 
 ## Outils
 
@@ -8,17 +8,17 @@ Offrez à votre agent IA (Claude, ChatGPT, Cursor ou tout client MCP) un **accè
 | --- | --- |
 | `search_pubmed` | PMID, titre, résumé complet (structuré), auteurs, revue, date, DOI, termes MeSH. Syntaxe de requête PubMed complète et plage de dates. |
 | `search_arxiv` | Identifiant arXiv, titre, résumé, auteurs, catégories, date, DOI, lien PDF. Mots-clés ou syntaxe de requête arXiv. |
-| `search_clinical_trials` | Identifiant NCT, titre, statut, phases, pathologies, interventions, promoteur, effectif, dates, lieux, résumé. Filtres par pathologie, intervention, statut. |
+| `search_clinical_trials` | Identifiant NCT, titre, statut, phases, pathologies, interventions, promoteur, nombre de participants, dates, lieux, résumé. Filtres par pathologie, intervention, statut. |
 
 ## Exemples de prompts
 
-- « Trouve les 10 articles PubMed les plus récents sur la sémaglutide et les issues cardiovasculaires, et résume les conclusions. »
-- « Quelles sont les dernières prépublications arXiv sur l’évaluation de la génération augmentée par récupération (RAG) ? »
+- « Trouve les 10 articles PubMed les plus récents sur le sémaglutide et les résultats cardiovasculaires, et résume les conclusions. »
+- « Quels sont les derniers preprints arXiv sur l’évaluation de la génération augmentée par récupération (RAG) ? »
 - « Liste les essais de phase 3 en recrutement pour le tirzépatide et indique leurs promoteurs. »
 
 ## Connexion
 
-Ajoutez cette URL à votre client MCP, avec votre jeton API Apify en Bearer token :
+Ajoutez cette URL à votre client MCP, avec votre jeton d’API Apify comme jeton Bearer :
 
 ```
 https://capable-coach--research-papers-mcp-server.apify.actor/mcp
@@ -46,7 +46,7 @@ Ou utilisez le serveur MCP Apify : `https://mcp.apify.com?actors=capable_coach/r
 
 ## Tarification
 
-Paiement à la carte par résultat, sans abonnement :
+Paiement par résultat, sans abonnement :
 
 - $0.002 par article (PubMed ou arXiv)
 - $0.002 par essai clinique

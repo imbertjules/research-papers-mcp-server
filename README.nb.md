@@ -1,6 +1,6 @@
 # Forsknings-MCP-server: PubMed, arXiv og ClinicalTrials.gov
 
-Gi AI-agenten din (Claude, ChatGPT, Cursor, enhver MCP-klient) **direkte tilgang til vitenskapelig litteratur**: PubMed-artikler med fullstendige sammendrag og MeSH-termer, arXiv-førtrykk med PDF-lenker og ClinicalTrials.gov-studier. Bygget for litteraturgjennomganger, evidensvurdering, konkurranseintelligens i farmasi og biotek, og AI-forskningsassistenter.
+Gi AI-agenten din (Claude, ChatGPT, Cursor eller en hvilken som helst MCP-klient) **direkte tilgang til vitenskapelig litteratur**: PubMed-artikler med fullstendige sammendrag og MeSH-termer, arXiv-preprints med PDF-lenker og ClinicalTrials.gov-studier. Bygget for litteraturgjennomganger, evidensvurdering, konkurranseanalyse i farmasi og biotek, og AI-forskningsassistenter.
 
 ## Verktøy
 
@@ -8,12 +8,12 @@ Gi AI-agenten din (Claude, ChatGPT, Cursor, enhver MCP-klient) **direkte tilgang
 | --- | --- |
 | `search_pubmed` | PMID, tittel, fullt (strukturert) sammendrag, forfattere, tidsskrift, dato, DOI, MeSH-termer. Full PubMed-spørringssyntaks og datointervall. |
 | `search_arxiv` | arXiv id, tittel, sammendrag, forfattere, kategorier, dato, DOI, PDF-lenke. Nøkkelord eller arXiv-spørringssyntaks. |
-| `search_clinical_trials` | NCT id, tittel, status, faser, tilstander, intervensjoner, sponsor, inkludering, datoer, steder, oppsummering. Filtrer på tilstand, intervensjon, status. |
+| `search_clinical_trials` | NCT-id, tittel, status, faser, tilstander, intervensjoner, sponsor, antall deltakere, datoer, steder, oppsummering. Filtrer på tilstand, intervensjon og status. |
 
 ## Eksempler på forespørsler
 
 - «Finn de 10 nyeste PubMed-artiklene om semaglutid og kardiovaskulære utfall, og oppsummer funnene.»
-- «Hva er de nyeste arXiv-førtrykkene om evaluering av retrieval-augmented generation?»
+- «Hva er de nyeste arXiv-preprintene om evaluering av retrieval-augmented generation?»
 - «List opp fase 3-studier som rekrutterer til tirzepatid, og hvem som sponser dem.»
 
 ## Koble til
@@ -26,10 +26,10 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 
 Eller bruk Apify MCP-serveren: `https://mcp.apify.com?actors=capable_coach/research-papers-mcp-server`.
 
-## Hostet eller self-hosted
+## Driftet eller selvdriftet
 
-- **Hostet (enklest):** bruk URL-en over på [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Ingenting å installere, betal per resultat.
-- **Self-hosted:** dette depotet er full kildekode for Apify Actor (TypeScript, Streamable HTTP på `/mcp`). Deploy til din egen Apify-konto med `apify push`.
+- **Driftet (enklest):** bruk URL-en over på [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Ingenting å installere, betal per resultat.
+- **Selvdriftet:** dette depotet er den fullstendige kildekoden til Apify-actoren (TypeScript, Streamable HTTP på `/mcp`). Publiser til din egen Apify-konto med `apify push`.
 
 ### Claude Desktop / Cursor-konfigurasjon
 

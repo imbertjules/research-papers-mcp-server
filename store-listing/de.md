@@ -1,5 +1,5 @@
 # Title
-Research-MCP-Server: PubMed, arXiv & Studien
+Research-MCP-Server: PubMed, arXiv und ClinicalTrials
 
 ## Short description
 MCP-Server für KI-Agenten: PubMed-Artikel mit Abstracts, arXiv-Preprints und ClinicalTrials.gov-Studien.
@@ -10,13 +10,13 @@ MCP-Server für KI-Agenten: PubMed-Artikel mit Abstracts, arXiv-Preprints und Cl
 
 Geben Sie Ihrem KI-Agenten (Claude, ChatGPT, Cursor oder jedem MCP-Client) **direkten Zugang zur Fachliteratur**: PubMed-Artikel mit vollständigen Abstracts und MeSH-Begriffen, arXiv-Preprints mit PDF-Links sowie Studien auf ClinicalTrials.gov. Ideal für Literaturrecherchen, Evidenzprüfungen, Wettbewerbsanalysen in Pharma und Biotech sowie KI-Forschungsassistenten.
 
-## Tools
+## Werkzeuge
 
-| Tool | Rückgabe |
+| Werkzeug | Rückgabe |
 | --- | --- |
 | `search_pubmed` | PMID, Titel, vollständiges (strukturiertes) Abstract, Autoren, Zeitschrift, Datum, DOI, MeSH-Begriffe. Vollständige PubMed-Abfragesyntax und Datumsbereich. |
 | `search_arxiv` | arXiv-ID, Titel, Abstract, Autoren, Kategorien, Datum, DOI, PDF-Link. Stichwörter oder arXiv-Abfragesyntax. |
-| `search_clinical_trials` | NCT-ID, Titel, Status, Phasen, Erkrankungen, Interventionen, Sponsor, Einschreibung, Daten, Standorte, Zusammenfassung. Filter nach Erkrankung, Intervention, Status. |
+| `search_clinical_trials` | NCT-ID, Titel, Status, Phasen, Erkrankungen, Interventionen, Sponsor, Einschreibung, Datumsangaben, Standorte, Zusammenfassung. Filter nach Erkrankung, Intervention, Status. |
 
 ## Beispiel-Prompts
 
@@ -37,7 +37,7 @@ Oder nutzen Sie den Apify-MCP-Server: `https://mcp.apify.com?actors=capable_coac
 ## Gehostet oder selbst gehostet
 
 - **Gehostet (am einfachsten):** Verwenden Sie die URL oben auf [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Keine Installation, Abrechnung pro Ergebnis.
-- **Selbst gehostet:** Dieses Repository enthält den vollständigen Quellcode des Apify Actors (TypeScript, Streamable HTTP unter `/mcp`). Deployen Sie ihn mit `apify push` in Ihr Apify-Konto.
+- **Selbst gehostet:** Dieses Repository enthält den vollständigen Quellcode des Apify Actors (TypeScript, Streamable HTTP unter `/mcp`). Stellen Sie ihn mit `apify push` in Ihrem Apify-Konto bereit.
 
 ### Claude Desktop / Cursor-Konfiguration
 
@@ -65,6 +65,6 @@ Eine Suche mit 10 Artikeln kostet $0.02.
 
 Nur offizielle öffentliche APIs: NCBI E-utilities (PubMed), die arXiv-API und die ClinicalTrials.gov API v2. Kein API-Schlüssel erforderlich.
 
-Stattdessen Massenexporte nötig? Siehe [PubMed Search API](https://apify.com/capable_coach/pubmed-search-scraper), [arXiv Scraper](https://apify.com/capable_coach/arxiv-papers-scraper) und [ClinicalTrials.gov Scraper](https://apify.com/capable_coach/clinicaltrials-gov-scraper).
+Sie brauchen stattdessen Massenexporte? Siehe [PubMed Search API](https://apify.com/capable_coach/pubmed-search-scraper), [arXiv Scraper](https://apify.com/capable_coach/arxiv-papers-scraper) und [ClinicalTrials.gov Scraper](https://apify.com/capable_coach/clinicaltrials-gov-scraper).
 
-Gepflegt von Jules Imbert. Fragen oder Ideen? Öffnen Sie ein Issue in diesem Repository.
+Betreut von Jules Imbert. Fragen oder Ideen? Öffnen Sie ein Issue in diesem Repository.

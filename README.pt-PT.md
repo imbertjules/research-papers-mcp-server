@@ -1,6 +1,6 @@
 # Servidor MCP de investigação: PubMed, arXiv e ClinicalTrials.gov
 
-Dê ao seu agente de IA (Claude, ChatGPT, Cursor ou qualquer cliente MCP) **acesso direto à literatura científica**: artigos PubMed com resumos completos e termos MeSH, pré-publicações arXiv com ligações PDF e estudos ClinicalTrials.gov. Pensado para revisões da literatura, verificação de evidências, inteligência competitiva em pharma e biotech e assistentes de investigação com IA.
+Dê ao seu agente de IA (Claude, ChatGPT, Cursor ou qualquer cliente MCP) **acesso direto à literatura científica**: artigos PubMed com resumos completos e termos MeSH, preprints arXiv com ligações PDF e estudos ClinicalTrials.gov. Pensado para revisões da literatura, verificação de evidências, inteligência competitiva na indústria farmacêutica e na biotecnologia, e assistentes de investigação com IA.
 
 ## Ferramentas
 
@@ -8,12 +8,12 @@ Dê ao seu agente de IA (Claude, ChatGPT, Cursor ou qualquer cliente MCP) **aces
 | --- | --- |
 | `search_pubmed` | PMID, título, resumo completo (estruturado), autores, revista, data, DOI, termos MeSH. Sintaxe completa de consultas PubMed e intervalo de datas. |
 | `search_arxiv` | ID arXiv, título, resumo, autores, categorias, data, DOI, ligação PDF. Palavras-chave ou sintaxe de consulta arXiv. |
-| `search_clinical_trials` | ID NCT, título, estado, fases, condições, intervenções, patrocinador, inclusão, datas, localizações, resumo. Filtro por condição, intervenção e estado. |
+| `search_clinical_trials` | ID NCT, título, estado, fases, condições, intervenções, patrocinador, recrutamento, datas, localizações, resumo. Filtro por condição, intervenção e estado. |
 
 ## Exemplos de pedidos
 
 - «Encontra os 10 artigos PubMed mais recentes sobre semaglutida e desfechos cardiovasculares e resume as conclusões.»
-- «Quais são as pré-publicações arXiv mais recentes sobre avaliação de geração aumentada por recuperação?»
+- «Quais são os preprints arXiv mais recentes sobre a avaliação da geração aumentada por recuperação?»
 - «Lista ensaios em fase 3 em recrutamento para tirzepatida e quem os patrocina.»
 
 ## Ligação
@@ -29,7 +29,7 @@ Ou use o servidor MCP da Apify: `https://mcp.apify.com?actors=capable_coach/rese
 ## Alojado ou autoalojado
 
 - **Alojado (mais simples):** use o URL acima em [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Nada a instalar; pague por resultado.
-- **Autoalojado:** este repositório é o código-fonte completo do Actor Apify (TypeScript, Streamable HTTP em `/mcp`). Implemente na sua conta Apify com `apify push`.
+- **Autoalojado:** este repositório é o código-fonte completo do Actor Apify (TypeScript, Streamable HTTP em `/mcp`). Publique-o na sua conta Apify com `apify push`.
 
 ### Configuração Claude Desktop / Cursor
 

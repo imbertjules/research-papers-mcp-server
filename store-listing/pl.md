@@ -22,7 +22,7 @@ Zapewnij agentowi AI (Claude, ChatGPT, Cursor lub dowolnemu klientowi MCP) **bez
 
 - „Znajdź 10 najnowszych artykułów PubMed o semaglutydzie i wynikach sercowo-naczyniowych i streść wnioski.“
 - „Jakie są najnowsze preprinty arXiv o ocenie retrieval-augmented generation?“
-- „Wypisz badania fazy 3 w rekrutacji dla tirzepatydu i kto je sponsoruje.“
+- „Wypisz badania fazy 3 w rekrutacji dotyczące tirzepatydu i podaj sponsorów.“
 
 ## Połączenie
 
@@ -67,4 +67,4 @@ Wyłącznie oficjalne publiczne API: NCBI E-utilities (PubMed), API arXiv oraz A
 
 Potrzebujesz eksportów masowych? Zobacz [PubMed Search API](https://apify.com/capable_coach/pubmed-search-scraper), [arXiv Scraper](https://apify.com/capable_coach/arxiv-papers-scraper) i [ClinicalTrials.gov Scraper](https://apify.com/capable_coach/clinicaltrials-gov-scraper).
 
-Prowadzi Jules Imbert. Pytania lub pomysły? Otwórz issue w tym repozytorium.
+Utrzymywany przez Julesa Imberta. Pytania lub pomysły? Otwórz issue w tym repozytorium.

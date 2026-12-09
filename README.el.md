@@ -1,37 +1,37 @@
-# Research MCP Server: PubMed, arXiv & ClinicalTrials.gov
+# Διακομιστής MCP έρευνας: PubMed, arXiv και ClinicalTrials.gov
 
-Δώστε στον AI agent σας (Claude, ChatGPT, Cursor, οποιονδήποτε MCP client) **άμεση πρόσβαση στην επιστημονική βιβλιογραφία**: άρθρα PubMed (πλήρης δομημένη περίληψη και όροι MeSH), προδημοσιεύσεις arXiv (σύνδεσμοι PDF) και μελέτες ClinicalTrials.gov. Σχεδιασμένο για συγκρίσεις βιβλιογραφίας, έλεγχο τεκμηρίων, ανταγωνιστική νοημοσύνη στη φαρμακοβιομηχανία και βιοτεχνολογία, και βοηθούς έρευνας AI.
+Δώστε στον πράκτορα AI σας (Claude, ChatGPT, Cursor ή οποιονδήποτε πελάτη MCP) **άμεση πρόσβαση στην επιστημονική βιβλιογραφία**: άρθρα PubMed με πλήρη δομημένη περίληψη και όρους MeSH, προδημοσιεύσεις arXiv με συνδέσμους PDF και μελέτες στο ClinicalTrials.gov. Προορίζεται για βιβλιογραφικές ανασκοπήσεις, έλεγχο τεκμηρίων, ανάλυση ανταγωνισμού στη φαρμακοβιομηχανία και τη βιοτεχνολογία, καθώς και για βοηθούς έρευνας με AI.
 
-## Tools
+## Εργαλεία
 
-| Tool | Τι επιστρέφει |
+| Εργαλείο | Τι επιστρέφει |
 | --- | --- |
-| `search_pubmed` | PMID, τίτλος, πλήρης (δομημένη) περίληψη, συγγραφείς, περιοδικό, ημερομηνία, DOI, MeSH. Πλήρη σύνταξη ερωτήματος PubMed και εύρος ημερομηνιών. |
+| `search_pubmed` | PMID, τίτλος, πλήρης (δομημένη) περίληψη, συγγραφείς, περιοδικό, ημερομηνία, DOI, όροι MeSH. Πλήρης σύνταξη ερωτημάτων PubMed και εύρος ημερομηνιών. |
 | `search_arxiv` | arXiv id, τίτλος, περίληψη, συγγραφείς, κατηγορίες, ημερομηνία, DOI, σύνδεσμος PDF. Λέξεις-κλειδιά ή σύνταξη ερωτήματος arXiv. |
-| `search_clinical_trials` | NCT id, τίτλος, κατάσταση, φάσεις, παθήσεις, παρεμβάσεις, χορηγός, εγγραφή, ημερομηνίες, τοποθεσίες, περίληψη. Φίλτρο κατά πάθηση, παρέμβαση, κατάσταση. |
+| `search_clinical_trials` | Αναγνωριστικό NCT, τίτλος, κατάσταση, φάσεις, παθήσεις, παρεμβάσεις, χορηγός, αριθμός συμμετεχόντων, ημερομηνίες, τοποθεσίες, σύνοψη. Φιλτράρισμα κατά πάθηση, παρέμβαση και κατάσταση. |
 
-## Example prompts
+## Παραδείγματα εντολών
 
-- «Βρες τις 10 πιο πρόσφατες δημοσιεύσεις PubMed για τη σεμαγλουτίδη και καρδιαγγειακά αποτελέσματα και σύνοψε τα ευρήματα.»
-- «Ποιες είναι οι νεότερες προδημοσιεύσεις arXiv για την αξιολόγηση retrieval-augmented generation;»
-- «Κατάγραψε κλινικές δοκιμές φάσης 3 που αναζητούν συμμετέχοντες για tirzepatide και ποιοι είναι οι χορηγοί.»
+- «Βρες τις 10 πιο πρόσφατες δημοσιεύσεις PubMed για τη σεμαγλουτίδη και τις καρδιαγγειακές εκβάσεις και σύνοψε τα ευρήματα.»
+- «Ποιες είναι οι νεότερες προδημοσιεύσεις στο arXiv για την αξιολόγηση της retrieval-augmented generation;»
+- «Κατάγραψε τις κλινικές δοκιμές φάσης 3 που αναζητούν συμμετέχοντες για την τιρζεπατίδη και ποιοι είναι οι χορηγοί.»
 
-## Connect
+## Σύνδεση
 
-Προσθέστε αυτό το URL στον MCP client σας, με το Apify API token ως Bearer token:
+Προσθέστε αυτό το URL στον πελάτη MCP, με το διακριτικό API της Apify ως Bearer token:
 
 ```
 https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 ```
 
-Ή χρησιμοποιήστε τον Apify MCP server: `https://mcp.apify.com?actors=capable_coach/research-papers-mcp-server`.
+Ή χρησιμοποιήστε τον διακομιστή MCP της Apify: `https://mcp.apify.com?actors=capable_coach/research-papers-mcp-server`.
 
-## Hosted or self-hosted
+## Φιλοξενούμενο ή στο δικό σας περιβάλλον
 
-- **Hosted (πιο εύκολο):** χρησιμοποιήστε το URL παραπάνω στο [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Χωρίς εγκατάσταση, πληρωμή ανά αποτέλεσμα.
-- **Self-hosted:** αυτό το αποθετήριο είναι ο πλήρης πηγαίος κώδικας του Apify Actor (TypeScript, Streamable HTTP στο `/mcp`). Αναπτύξτε στον δικό σας λογαριασμό Apify με `apify push`.
+- **Φιλοξενούμενο (πιο εύκολο):** χρησιμοποιήστε το URL παραπάνω στο [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Χωρίς εγκατάσταση, πληρωμή ανά αποτέλεσμα.
+- **Στο δικό σας περιβάλλον:** αυτό το αποθετήριο είναι ο πλήρης πηγαίος κώδικας του Apify Actor (TypeScript, Streamable HTTP στο `/mcp`). Δημοσιεύστε τον στον δικό σας λογαριασμό Apify με `apify push`.
 
-### Claude Desktop / Cursor config
+### Ρύθμιση Claude Desktop / Cursor
 
 ```json
 {
@@ -44,7 +44,7 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 }
 ```
 
-## Pricing
+## Τιμές
 
 Πληρωμή ανά αποτέλεσμα, χωρίς συνδρομή:
 
@@ -53,10 +53,10 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 
 Μια αναζήτηση που επιστρέφει 10 άρθρα κοστίζει $0.02.
 
-## Data sources
+## Πηγές δεδομένων
 
 Μόνο επίσημα δημόσια API: NCBI E-utilities (PubMed), arXiv API και ClinicalTrials.gov API v2. Δεν απαιτείται κλειδί API.
 
 Χρειάζεστε μαζικές εξαγωγές; Δείτε [PubMed Search API](https://apify.com/capable_coach/pubmed-search-scraper), [arXiv Scraper](https://apify.com/capable_coach/arxiv-papers-scraper) και [ClinicalTrials.gov Scraper](https://apify.com/capable_coach/clinicaltrials-gov-scraper).
 
-Maintained by Jules Imbert. Questions or ideas? Open an issue in this repository.
+Συντηρείται από τον Jules Imbert. Ερωτήσεις ή ιδέες; Ανοίξτε ένα issue σε αυτό το αποθετήριο.

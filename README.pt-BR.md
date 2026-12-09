@@ -1,19 +1,19 @@
 # Servidor MCP de pesquisa: PubMed, arXiv e ClinicalTrials.gov
 
-Dê ao seu agente de IA (Claude, ChatGPT, Cursor ou qualquer cliente MCP) **acesso direto à literatura científica**: artigos do PubMed com resumos completos e termos MeSH, pré-prints do arXiv com links para PDF e estudos do ClinicalTrials.gov. Feito para revisões de literatura, checagem de evidências, inteligência competitiva em pharma e biotech e assistentes de pesquisa com IA.
+Dê ao seu agente de IA (Claude, ChatGPT, Cursor ou qualquer cliente MCP) **acesso direto à literatura científica**: artigos do PubMed com resumos completos e termos MeSH, preprints do arXiv com links para PDF e estudos do ClinicalTrials.gov. Feito para revisões de literatura, verificação de evidências, inteligência competitiva em farma e biotech, e assistentes de pesquisa com IA.
 
 ## Ferramentas
 
 | Ferramenta | O que retorna |
 | --- | --- |
 | `search_pubmed` | PMID, título, resumo completo (estruturado), autores, periódico, data, DOI, termos MeSH. Sintaxe completa de consulta do PubMed e intervalo de datas. |
-| `search_arxiv` | ID arXiv, título, resumo, autores, categorias, data, DOI, link do PDF. Palavras-chave ou sintaxe de consulta do arXiv. |
+| `search_arxiv` | ID do arXiv, título, resumo, autores, categorias, data, DOI, link do PDF. Palavras-chave ou sintaxe de consulta do arXiv. |
 | `search_clinical_trials` | ID NCT, título, status, fases, condições, intervenções, patrocinador, recrutamento, datas, locais, resumo. Filtre por condição, intervenção e status. |
 
 ## Exemplos de prompts
 
 - «Encontre os 10 artigos mais recentes do PubMed sobre semaglutida e desfechos cardiovasculares e resuma as conclusões.»
-- «Quais são os pré-prints mais novos do arXiv sobre avaliação de geração aumentada por recuperação?»
+- «Quais são os preprints mais recentes do arXiv sobre a avaliação de geração aumentada por recuperação?»
 - «Liste ensaios em fase 3 em recrutamento para tirzepatida e quem os patrocina.»
 
 ## Conexão
@@ -26,10 +26,10 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 
 Ou use o servidor MCP da Apify: `https://mcp.apify.com?actors=capable_coach/research-papers-mcp-server`.
 
-## Hospedado ou self-hosted
+## Hospedado ou na sua conta
 
 - **Hospedado (mais fácil):** use a URL acima no [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Nada para instalar; pague por resultado.
-- **Self-hosted:** este repositório é o código-fonte completo do Actor Apify (TypeScript, Streamable HTTP em `/mcp`). Faça deploy na sua conta Apify com `apify push`.
+- **Na sua conta:** este repositório é o código-fonte completo do Actor da Apify (TypeScript, Streamable HTTP em `/mcp`). Publique na sua conta Apify com `apify push`.
 
 ### Configuração Claude Desktop / Cursor
 

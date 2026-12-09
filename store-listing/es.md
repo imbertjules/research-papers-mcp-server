@@ -1,5 +1,5 @@
 # Title
-Servidor MCP investigación: PubMed, arXiv
+Servidor MCP de investigación: PubMed, arXiv y ClinicalTrials
 
 ## Short description
 Servidor MCP que da a los agentes de IA artículos de PubMed con resúmenes, preprints de arXiv y estudios de ClinicalTrials.gov.
@@ -8,7 +8,7 @@ Servidor MCP que da a los agentes de IA artículos de PubMed con resúmenes, pre
 
 # Servidor MCP de investigación: PubMed, arXiv y ClinicalTrials.gov
 
-Ofrece a tu agente de IA (Claude, ChatGPT, Cursor o cualquier cliente MCP) **acceso directo a la literatura científica**: artículos de PubMed con resúmenes completos y términos MeSH, preprints de arXiv con enlaces PDF y estudios de ClinicalTrials.gov. Pensado para revisiones bibliográficas, comprobación de evidencia, inteligencia competitiva en farmacéutica y biotecnología, y asistentes de investigación con IA.
+Ofrece a tu agente de IA (Claude, ChatGPT, Cursor o cualquier cliente MCP) **acceso directo a la literatura científica**: artículos de PubMed con resúmenes completos y términos MeSH, preprints de arXiv con enlaces PDF y estudios de ClinicalTrials.gov. Pensado para revisiones bibliográficas, comprobación de la evidencia, inteligencia competitiva en la industria farmacéutica y la biotecnología, y asistentes de investigación con IA.
 
 ## Herramientas
 

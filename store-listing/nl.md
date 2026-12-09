@@ -1,5 +1,5 @@
 # Title
-Research MCP-server: PubMed, arXiv & trials
+Research MCP-server: PubMed, arXiv en ClinicalTrials
 
 ## Short description
 MCP-server die AI-agents PubMed-artikelen met abstracts, arXiv-preprints en ClinicalTrials.gov-studies biedt.
@@ -8,11 +8,11 @@ MCP-server die AI-agents PubMed-artikelen met abstracts, arXiv-preprints en Clin
 
 # Research MCP Server: PubMed, arXiv & ClinicalTrials.gov
 
-Geef je AI-agent (Claude, ChatGPT, Cursor of elke MCP-client) **directe toegang tot wetenschappelijke literatuur**: PubMed-artikelen met volledige abstracts en MeSH-termen, arXiv-preprints met PDF-links en studies op ClinicalTrials.gov. Geschikt voor literatuuronderzoek, evidence checks, competitive intelligence in pharma en biotech, en AI-onderzoeksassistenten.
+Geef je AI-agent (Claude, ChatGPT, Cursor of elke MCP-client) **directe toegang tot de wetenschappelijke literatuur**: PubMed-artikelen met volledige abstracts en MeSH-termen, arXiv-preprints met PDF-links en studies op ClinicalTrials.gov. Geschikt voor literatuuronderzoek, toetsing van het bewijs, concurrentieanalyse in farma en biotech, en AI-onderzoeksassistenten.
 
 ## Tools
 
-| Tool | Wat het teruggeeft |
+| Tool | Wat het oplevert |
 | --- | --- |
 | `search_pubmed` | PMID, titel, volledige (gestructureerde) abstract, auteurs, tijdschrift, datum, DOI, MeSH-termen. Volledige PubMed-query-syntax en datumbereik. |
 | `search_arxiv` | arXiv-id, titel, abstract, auteurs, categorieën, datum, DOI, PDF-link. Trefwoorden of arXiv-query-syntax. |
@@ -34,10 +34,10 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 
 Of gebruik de Apify MCP-server: `https://mcp.apify.com?actors=capable_coach/research-papers-mcp-server`.
 
-## Gehost of self-hosted
+## Gehost of zelf gehost
 
 - **Gehost (makkelijkst):** gebruik de URL hierboven op [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Niets te installeren; betalen per resultaat.
-- **Self-hosted:** deze repository bevat de volledige broncode van de Apify Actor (TypeScript, Streamable HTTP op `/mcp`). Deploy naar je eigen Apify-account met `apify push`.
+- **Zelf gehost:** deze repository bevat de volledige broncode van de Apify Actor (TypeScript, Streamable HTTP op `/mcp`). Publiceer hem op je eigen Apify-account met `apify push`.
 
 ### Claude Desktop / Cursor-configuratie
 

@@ -1,20 +1,20 @@
 # Tutkimus-MCP-palvelin: PubMed, arXiv ja ClinicalTrials.gov
 
-Anna AI-agentillesi (Claude, ChatGPT, Cursor, mikä tahansa MCP-asiakas) **suora pääsy tieteelliseen kirjallisuuteen**: PubMed-artikkelit täysine tiivistelmineen ja MeSH-termeineen, arXiv-enpainokset PDF-linkkeineen ja ClinicalTrials.gov-tutkimukset. Sopii kirjallisuuskatsauksiin, näyttöjen tarkistukseen, farman ja bioteollisuuden kilpailuälyyn sekä AI-tutkimusavustajiin.
+Anna AI-agentillesi (Claude, ChatGPT, Cursor tai mikä tahansa MCP-asiakas) **suora pääsy tieteelliseen kirjallisuuteen**: PubMed-artikkelit täysine tiivistelmineen ja MeSH-termeineen, arXiv-preprintit PDF-linkkeineen ja ClinicalTrials.gov-tutkimukset. Sopii kirjallisuuskatsauksiin, näytön arviointiin, lääkealan ja bioteollisuuden kilpailuanalyysiin sekä AI-tutkimusavustajille.
 
 ## Työkalut
 
 | Työkalu | Mitä se palauttaa |
 | --- | --- |
-| `search_pubmed` | PMID, otsikko, täysi (jäsennelty) tiivistelmä, tekijät, lehti, päivämäärä, DOI, MeSH-termit. Täysi PubMed-kyselysyntaksi ja aikaväli. |
-| `search_arxiv` | arXiv id, otsikko, tiivistelmä, tekijät, kategoriat, päivämäärä, DOI, PDF-linkki. Avainsanat tai arXiv-kyselysyntaksi. |
-| `search_clinical_trials` | NCT id, otsikko, tila, vaiheet, sairaudet, interventiot, rahoittaja, osallistujamäärä, päivämäärät, paikat, yhteenveto. Suodata sairauden, intervention ja tilan mukaan. |
+| `search_pubmed` | PMID, otsikko, täysi (jäsennetty) tiivistelmä, tekijät, lehti, päivämäärä, DOI, MeSH-termit. Täysi PubMed-kyselysyntaksi ja aikaväli. |
+| `search_arxiv` | arXiv-tunnus, otsikko, tiivistelmä, tekijät, kategoriat, päivämäärä, DOI, PDF-linkki. Avainsanat tai arXiv-kyselysyntaksi. |
+| `search_clinical_trials` | NCT-tunnus, otsikko, tila, vaiheet, sairaudet, interventiot, sponsori, osallistujamäärä, päivämäärät, paikat, yhteenveto. Suodata sairauden, intervention ja tilan mukaan. |
 
 ## Esimerkkipyynnöt
 
 - ”Etsi 10 uusinta PubMed-artikkelia semaglutidista ja sydän- ja verisuonituloksista ja tiivistä löydökset.”
-- ”Mitkä ovat uusimmat arXiv-enpainokset retrieval-augmented generation -arvioinnista?”
-- ”Listaa vaiheen 3 tutkimukset, jotka rekrytoivat tirzepatidiin, ja kuka ne rahoittaa.”
+- ”Mitkä ovat uusimmat arXiv-preprintit retrieval-augmented generation -arvioinnista?”
+- ”Listaa vaiheen 3 tutkimukset, jotka rekrytoivat osallistujia tirzepatidille, ja kuka niitä sponsoroi.”
 
 ## Yhdistäminen
 
@@ -29,7 +29,7 @@ Tai käytä Apify MCP -palvelinta: `https://mcp.apify.com?actors=capable_coach/r
 ## Isännöity tai oma asennus
 
 - **Isännöity (helpoin):** käytä yllä olevaa URL-osoitetta [Apifyssa](https://apify.com/capable_coach/research-papers-mcp-server). Ei asennusta, maksu tuloksen mukaan.
-- **Oma asennus:** tämä repositorio on Apify Actorin täysi lähdekoodi (TypeScript, Streamable HTTP polulla `/mcp`). Julkaise omaan Apify-tiliisi komennolla `apify push`.
+- **Oma asennus:** tämä tietovarasto on Apify-actorin koko lähdekoodi (TypeScript, Streamable HTTP polussa `/mcp`). Julkaise se omalle Apify-tilillesi komennolla `apify push`.
 
 ### Claude Desktop / Cursor -asetus
 
@@ -59,4 +59,4 @@ Vain viralliset julkiset API:t: NCBI E-utilities (PubMed), arXiv API ja Clinical
 
 Tarvitsetko massavientiä? Katso [PubMed Search API](https://apify.com/capable_coach/pubmed-search-scraper), [arXiv Scraper](https://apify.com/capable_coach/arxiv-papers-scraper) ja [ClinicalTrials.gov Scraper](https://apify.com/capable_coach/clinicaltrials-gov-scraper).
 
-Ylläpitäjä Jules Imbert. Kysymyksiä tai ideoita? Avaa issue tässä repositoriossa.
+Ylläpitäjä: Jules Imbert. Kysymyksiä tai ideoita? Avaa issue tässä tietovarastossa.

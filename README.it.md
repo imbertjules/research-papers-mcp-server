@@ -1,6 +1,6 @@
 # Server MCP per la ricerca: PubMed, arXiv e ClinicalTrials.gov
 
-Offri al tuo agente IA (Claude, ChatGPT, Cursor o qualsiasi client MCP) **accesso diretto alla letteratura scientifica**: articoli PubMed con abstract completi e termini MeSH, preprint arXiv con link PDF e studi su ClinicalTrials.gov. Pensato per revisioni della letteratura, verifica delle evidenze, intelligence competitiva in farmaceutica e biotech e assistenti di ricerca IA.
+Offri al tuo agente IA (Claude, ChatGPT, Cursor o qualsiasi client MCP) **accesso diretto alla letteratura scientifica**: articoli PubMed con abstract completi e termini MeSH, preprint arXiv con link PDF e studi su ClinicalTrials.gov. Pensato per revisioni della letteratura, verifica delle evidenze, analisi competitiva nel farmaceutico e nel biotech e assistenti di ricerca IA.
 
 ## Strumenti
 
@@ -12,9 +12,9 @@ Offri al tuo agente IA (Claude, ChatGPT, Cursor o qualsiasi client MCP) **access
 
 ## Esempi di prompt
 
-- «Trova i 10 articoli PubMed più recenti su semaglutide e outcomes cardiovascolari e riassumi i risultati.»
-- «Quali sono i preprint arXiv più recenti sulla valutazione della generazione aumentata dal retrieval (RAG)?»
-- «Elenca i trial di fase 3 in reclutamento per tirzepatide e indica gli sponsor.»
+- «Trova i 10 articoli PubMed più recenti su semaglutide ed esiti cardiovascolari e riassumi i risultati.»
+- «Quali sono i preprint arXiv più recenti sulla valutazione della generazione aumentata dal recupero (RAG)?»
+- «Elenca gli studi di fase 3 in reclutamento per tirzepatide e indica gli sponsor.»
 
 ## Connessione
 
@@ -26,10 +26,10 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 
 Oppure usa il server MCP Apify: `https://mcp.apify.com?actors=capable_coach/research-papers-mcp-server`.
 
-## Hosted o self-hosted
+## In hosting o sul tuo account
 
-- **Hosted (più semplice):** usa l’URL sopra su [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Nessuna installazione; pagamento a risultato.
-- **Self-hosted:** questo repository contiene il codice sorgente completo dell’Actor Apify (TypeScript, Streamable HTTP su `/mcp`). Distribuiscilo sul tuo account Apify con `apify push`.
+- **In hosting (più semplice):** usa l’URL sopra su [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Nessuna installazione; pagamento a risultato.
+- **Sul tuo account:** questo repository contiene il codice sorgente completo dell’Actor Apify (TypeScript, Streamable HTTP su `/mcp`). Pubblicalo sul tuo account Apify con `apify push`.
 
 ### Configurazione Claude Desktop / Cursor
 
@@ -59,4 +59,4 @@ Solo API pubbliche ufficiali: NCBI E-utilities (PubMed), API arXiv e API Clinica
 
 Ti servono export di massa? Vedi [PubMed Search API](https://apify.com/capable_coach/pubmed-search-scraper), [arXiv Scraper](https://apify.com/capable_coach/arxiv-papers-scraper) e [ClinicalTrials.gov Scraper](https://apify.com/capable_coach/clinicaltrials-gov-scraper).
 
-A cura di Jules Imbert. Domande o idee? Apri una issue in questo repository.
+Mantenuto da Jules Imbert. Domande o idee? Apri una issue in questo repository.

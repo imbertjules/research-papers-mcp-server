@@ -1,24 +1,24 @@
-# Research MCP Server: PubMed, arXiv ו-ClinicalTrials.gov
+# שרת MCP למחקר: PubMed,‏ arXiv ו-ClinicalTrials.gov
 
-מעניק לסוכן ה-AI שלך (Claude, ChatGPT, Cursor וכל לקוח MCP) **גישה ישירה לספרות המדעית**: מאמרי PubMed (תקציר מובנה מלא ומונחי MeSH), פרפרינטים ב-arXiv (קישורי PDF) ומחקרים ב-ClinicalTrials.gov. מיועד לסקירות ספרות, בדיקת ראיות, מודיעין תחרותי בפארמה ובביוטק ולעוזרי מחקר מבוססי AI.
+מעניק לסוכן ה-AI שלכם (Claude, ChatGPT, Cursor וכל לקוח MCP) **גישה ישירה לספרות המדעית**: מאמרי PubMed עם תקציר מובנה מלא ומונחי MeSH, פרפרינטים ב-arXiv עם קישורי PDF, ומחקרים ב-ClinicalTrials.gov. מיועד לסקירות ספרות, לבדיקת ראיות, למודיעין תחרותי בפארמה ובביוטק ולעוזרי מחקר מבוססי AI.
 
-## Tools
+## כלים
 
-| Tool | מה מוחזר |
+| כלי | מה מוחזר |
 | --- | --- |
 | `search_pubmed` | PMID, כותרת, תקציר (מובנה) מלא, מחברים, כתב עת, תאריך, DOI, MeSH. תחביר שאילתת PubMed מלא וטווח תאריכים. |
 | `search_arxiv` | מזהה arXiv, כותרת, תקציר, מחברים, קטגוריות, תאריך, DOI, קישור PDF. מילות מפתח או תחביר שאילתת arXiv. |
-| `search_clinical_trials` | מזהה NCT, כותרת, סטטוס, שלבים, מצבים, התערבויות, נותן חסות, גיוס, תאריכים, מיקומים, סיכום. סינון לפי מצב, התערבות, סטטוס. |
+| `search_clinical_trials` | מזהה NCT, כותרת, סטטוס, שלבים, מחלות, התערבויות, נותן חסות, מספר משתתפים, תאריכים, אתרים, סיכום. סינון לפי מחלה, התערבות וסטטוס. |
 
-## Example prompts
+## דוגמאות להנחיות
 
-- "מצא את 10 המאמרים העדכניים ביותר ב-PubMed על סמגלוטיד ותוצאות קרדיווסקולריות וסכם את הממצאים."
-- "מהם פרפרינטי arXiv החדשים ביותר על הערכת retrieval-augmented generation?"
+- "מצא את 10 המאמרים העדכניים ביותר ב-PubMed על סמגלוטיד ותוצאים קרדיווסקולריים וסכם את הממצאים."
+- "מהם הפרפרינטים החדשים ביותר ב-arXiv על הערכת retrieval-augmented generation?"
 - "הצג ניסויים בשלב 3 שמגייסים משתתפים לטירזפטיד ומי נותני החסות."
 
-## Connect
+## חיבור
 
-הוסיפו את כתובת ה-URL הזו ללקוח ה-MCP שלכם, עם אסימון Apify API כ-Bearer token:
+הוסיפו את כתובת ה-URL הזו ללקוח ה-MCP, עם אסימון ה-API של Apify כ-Bearer token:
 
 ```
 https://capable-coach--research-papers-mcp-server.apify.actor/mcp
@@ -26,12 +26,12 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 
 או השתמשו בשרת Apify MCP: `https://mcp.apify.com?actors=capable_coach/research-papers-mcp-server`.
 
-## Hosted or self-hosted
+## מתארח או אירוח עצמי
 
-- **מתארח (הכי פשוט):** השתמשו ב-URL למעלה ב-[Apify](https://apify.com/capable_coach/research-papers-mcp-server). ללא התקנה, תשלום לפי תוצאה.
-- **אירוח עצמי:** מאגר זה הוא קוד המקור המלא של Apify Actor (TypeScript, Streamable HTTP ב-`/mcp`). פרסו לחשבון Apify שלכם עם `apify push`.
+- **מתארח (הכי פשוט):** השתמשו בכתובת למעלה ב-[Apify](https://apify.com/capable_coach/research-papers-mcp-server). בלי התקנה, תשלום לפי תוצאה.
+- **אירוח עצמי:** המאגר הזה הוא קוד המקור המלא של Apify Actor‏ (TypeScript,‏ Streamable HTTP בנתיב `/mcp`). פרסמו אותו לחשבון Apify שלכם עם `apify push`.
 
-### Claude Desktop / Cursor config
+### הגדרת Claude Desktop / Cursor
 
 ```json
 {
@@ -44,7 +44,7 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 }
 ```
 
-## Pricing
+## תמחור
 
 תשלום לפי תוצאה, ללא מנוי:
 
@@ -53,10 +53,10 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 
 חיפוש שמחזיר 10 מאמרים עולה $0.02.
 
-## Data sources
+## מקורות נתונים
 
 רק API ציבוריים רשמיים: NCBI E-utilities (PubMed), arXiv API ו-ClinicalTrials.gov API v2. לא נדרש מפתח API.
 
 צריכים ייצוא בכמות גדולה? ראו [PubMed Search API](https://apify.com/capable_coach/pubmed-search-scraper), [arXiv Scraper](https://apify.com/capable_coach/arxiv-papers-scraper) ו-[ClinicalTrials.gov Scraper](https://apify.com/capable_coach/clinicaltrials-gov-scraper).
 
-Maintained by Jules Imbert. Questions or ideas? Open an issue in this repository.
+מתוחזק על ידי Jules Imbert. שאלות או רעיונות? פתחו issue במאגר הזה.

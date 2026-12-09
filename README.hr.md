@@ -8,12 +8,12 @@ Dajte svom AI agentu (Claude, ChatGPT, Cursor, bilo kojem MCP klijentu) **izrava
 | --- | --- |
 | `search_pubmed` | PMID, naslov, puni (strukturirani) sažetak, autori, časopis, datum, DOI, MeSH pojmovi. Puna PubMed sintaksa upita i raspon datuma. |
 | `search_arxiv` | arXiv id, naslov, sažetak, autori, kategorije, datum, DOI, poveznica na PDF. Ključne riječi ili arXiv sintaksa upita. |
-| `search_clinical_trials` | NCT id, naslov, status, faze, stanja, intervencije, sponzor, upis, datumi, lokacije, sažetak. Filtriranje po stanju, intervenciji, statusu. |
+| `search_clinical_trials` | NCT id, naslov, status, faze, bolesti, intervencije, sponzor, upis, datumi, lokacije, sažetak. Filtriranje po bolesti, intervenciji i statusu. |
 
 ## Primjeri upita
 
 - „Pronađi 10 najnovijih članaka PubMed o semaglutidu i kardiovaskularnim ishodima i sažmi nalaze.“
-- „Koji su najnoviji preprintovi arXiv o procjeni generiranja s pojačanim dohvaćanjem (RAG)?“
+- „Koji su najnoviji preprintovi arXiv o procjeni generiranja potpomognutog dohvaćanjem (RAG)?“
 - „Navedi studije faze 3 koje regrutiraju za tirzepatid i tko ih sponzorira.“
 
 ## Povezivanje
@@ -26,10 +26,10 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 
 Ili koristite Apify MCP poslužitelj: `https://mcp.apify.com?actors=capable_coach/research-papers-mcp-server`.
 
-## Hosted ili samostalno hostiranje
+## Na Apifyju ili vlastiti hosting
 
-- **Hosted (najlakše):** koristite gornji URL na [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Bez instalacije, plaćanje po rezultatu.
-- **Samostalno hostiranje:** ovaj repozitorij je cijeli izvorni kod Apify Actora (TypeScript, Streamable HTTP na `/mcp`). Ugradite ga u svoj Apify račun s `apify push`.
+- **Na Apifyju (najlakše):** koristite gornji URL na [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Bez instalacije, plaćanje po rezultatu.
+- **Vlastiti hosting:** ovaj repozitorij je cijeli izvorni kod Apify Actora (TypeScript, Streamable HTTP na `/mcp`). Objavite ga na svoj Apify račun naredbom `apify push`.
 
 ### Konfiguracija Claude Desktop / Cursor
 

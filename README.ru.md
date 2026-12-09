@@ -1,6 +1,6 @@
 # Исследовательский MCP‑сервер: PubMed, arXiv и ClinicalTrials.gov
 
-Дайте ИИ‑агенту (Claude, ChatGPT, Cursor или любому MCP‑клиенту) **прямой доступ к научной литературе**: статьи PubMed с полными аннотациями и терминами MeSH, препринты arXiv со ссылками на PDF и исследования ClinicalTrials.gov. Подходит для обзоров литературы, проверки доказательств, конкурентной разведки в фарме и биотехе и исследовательских ассистентов на базе ИИ.
+Дайте ИИ-агенту (Claude, ChatGPT, Cursor или любому MCP-клиенту) **прямой доступ к научной литературе**: статьи PubMed с полными аннотациями и терминами MeSH, препринты arXiv со ссылками на PDF и исследования ClinicalTrials.gov. Подходит для обзоров литературы, проверки доказательной базы, конкурентной разведки в фарме и биотехе и для исследовательских ассистентов на базе ИИ.
 
 ## Инструменты
 
@@ -14,17 +14,17 @@
 
 - «Найди 10 последних статей PubMed о семаглутиде и сердечно‑сосудистых исходах и кратко изложи выводы.»
 - «Какие самые новые препринты на arXiv об оценке retrieval-augmented generation?»
-- «Перечисли исследования фазы 3 в наборе по тирзепатиду и кто их спонсирует.»
+- «Перечисли исследования фазы 3 по тирзепатиду, в которые идёт набор, и укажи спонсоров.»
 
 ## Подключение
 
-Добавьте этот URL в MCP‑клиент, указав токен Apify API как Bearer token:
+Добавьте этот URL в MCP-клиент, указав токен Apify API как Bearer token:
 
 ```
 https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 ```
 
-Или используйте MCP‑сервер Apify: `https://mcp.apify.com?actors=capable_coach/research-papers-mcp-server`.
+Или используйте MCP-сервер Apify: `https://mcp.apify.com?actors=capable_coach/research-papers-mcp-server`.
 
 ## Облако или свой хостинг
 
@@ -51,7 +51,7 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 - $0.002 за статью (PubMed или arXiv)
 - $0.002 за клиническое исследование
 
-Поиск из 10 статей обойдётся в $0.02.
+Поиск, который вернул 10 статей, стоит $0.02.
 
 ## Источники данных
 
@@ -59,4 +59,4 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 
 Нужны массовые выгрузки? См. [PubMed Search API](https://apify.com/capable_coach/pubmed-search-scraper), [arXiv Scraper](https://apify.com/capable_coach/arxiv-papers-scraper) и [ClinicalTrials.gov Scraper](https://apify.com/capable_coach/clinicaltrials-gov-scraper).
 
-Поддерживает Jules Imbert. Вопросы или идеи? Откройте issue в этом репозитории.
+Проект ведёт Jules Imbert. Вопросы или идеи? Откройте issue в этом репозитории.

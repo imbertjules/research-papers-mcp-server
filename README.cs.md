@@ -6,15 +6,15 @@ Dejte svému AI agentovi (Claude, ChatGPT, Cursor nebo jakémukoli klientu MCP) 
 
 | Nástroj | Co vrací |
 | --- | --- |
-| `search_pubmed` | PMID, název, úplná (strukturovaná) abstrakta, autoři, časopis, datum, DOI, termíny MeSH. Plná syntaxe dotazů PubMed a časové rozmezí. |
-| `search_arxiv` | ID arXiv, název, abstrakta, autoři, kategorie, datum, DOI, odkaz na PDF. Klíčová slova nebo syntaxe dotazů arXiv. |
-| `search_clinical_trials` | ID NCT, název, stav, fáze, indikace, intervence, sponzor, nábor, data, místa, shrnutí. Filtr podle indikace, intervence a stavu. |
+| `search_pubmed` | PMID, název, úplný (strukturovaný) abstrakt, autoři, časopis, datum, DOI, termíny MeSH. Plná syntaxe dotazů PubMed a časové rozmezí. |
+| `search_arxiv` | ID arXiv, název, abstrakt, autoři, kategorie, datum, DOI, odkaz na PDF. Klíčová slova nebo syntaxe dotazů arXiv. |
+| `search_clinical_trials` | ID NCT, název, stav, fáze, indikace, intervence, sponzor, nábor, termíny, místa, shrnutí. Filtr podle indikace, intervence a stavu. |
 
 ## Příklady dotazů
 
 - „Najdi 10 nejnovějších článků z PubMed o semaglutidu a kardiovaskulárních výsledcích a shrň závěry.“
 - „Jaké jsou nejnovější preprinty na arXiv o hodnocení retrieval-augmented generation?“
-- „Vypsat fázi 3 studie v náboru pro tirzepatid a kdo je sponzoruje.“
+- „Vypiš studie fáze 3 v náboru pro tirzepatid a uveď, kdo je sponzoruje.“
 
 ## Připojení
 
@@ -26,10 +26,10 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 
 Nebo použijte MCP server Apify: `https://mcp.apify.com?actors=capable_coach/research-papers-mcp-server`.
 
-## Hostované nebo vlastní hosting
+## V cloudu nebo na vlastním hostingu
 
-- **Hostované (nejjednodušší):** použijte výše uvedenou URL na [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Nic instalovat nemusíte, platíte za výsledek.
-- **Vlastní hosting:** tento repozitář je kompletní zdrojový kód Actoru Apify (TypeScript, Streamable HTTP na `/mcp`). Nasazení na vlastní účet Apify příkazem `apify push`.
+- **V cloudu (nejjednodušší):** použijte výše uvedenou URL na [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Nic instalovat nemusíte, platíte za výsledek.
+- **Vlastní hosting:** tento repozitář je kompletní zdrojový kód Actoru Apify (TypeScript, Streamable HTTP na `/mcp`). Nasaďte ho na vlastní účet Apify příkazem `apify push`.
 
 ### Konfigurace Claude Desktop / Cursor
 
@@ -51,7 +51,7 @@ Platba za výsledek, bez předplatného:
 - $0.002 za článek (PubMed nebo arXiv)
 - $0.002 za klinickou studii
 
-Vyhledání vracející 10 článků stojí $0.02.
+Vyhledávání, které vrátí 10 článků, stojí $0.02.
 
 ## Zdroje dat
 

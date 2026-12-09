@@ -1,30 +1,30 @@
 # Title
-Research MCP Server: PubMed, arXiv & ClinicalTrials.gov
+Pelayan MCP penyelidikan: PubMed, arXiv dan ClinicalTrials
 
 ## Short description
 Pelayan MCP untuk ejen AI (Claude, ChatGPT, Cursor): akses terus ke kertas PubMed dengan abstrak & MeSH, pracetak arXiv dan kajian klinikal ClinicalTrials.gov. Sesuai untuk ulasan literatur, semakan bukti dan risikan persaingan biotek/farma.
 
 ## Long description (README)
 
-# Research MCP Server: PubMed, arXiv & ClinicalTrials.gov
+# Pelayan MCP penyelidikan: PubMed, arXiv dan ClinicalTrials.gov
 
-Berikan ejen AI anda (Claude, ChatGPT, Cursor, mana-mana klien MCP) **akses terus kepada literatur saintifik**: kertas PubMed (abstrak berstruktur penuh dan istilah MeSH), pracetak arXiv (pautan PDF), dan kajian ClinicalTrials.gov. Dibina untuk ulasan literatur, semakan bukti, risikan persaingan farmasi & biotek, dan pembantu penyelidikan AI.
+Berikan ejen AI anda (Claude, ChatGPT, Cursor atau mana-mana klien MCP) **akses terus kepada literatur saintifik**: kertas PubMed dengan abstrak berstruktur penuh dan istilah MeSH, pracetak arXiv dengan pautan PDF, serta kajian ClinicalTrials.gov. Dibina untuk ulasan literatur, semakan bukti, risikan persaingan dalam farmasi dan biotek, serta pembantu penyelidikan AI.
 
-## Tools
+## Alat
 
-| Tool | Apa yang dikembalikan |
+| Alat | Apa yang dikembalikan |
 | --- | --- |
 | `search_pubmed` | PMID, tajuk, abstrak (berstruktur) penuh, pengarang, jurnal, tarikh, DOI, MeSH. Sintaks pertanyaan PubMed penuh dan julat tarikh. |
 | `search_arxiv` | id arXiv, tajuk, abstrak, pengarang, kategori, tarikh, DOI, pautan PDF. Kata kunci atau sintaks pertanyaan arXiv. |
-| `search_clinical_trials` | id NCT, tajuk, status, fasa, keadaan, intervensi, penaja, pendaftaran, tarikh, lokasi, ringkasan. Tapis mengikut keadaan, intervensi, status. |
+| `search_clinical_trials` | ID NCT, tajuk, status, fasa, penyakit, intervensi, penaja, bilangan peserta, tarikh, lokasi, ringkasan. Tapis mengikut penyakit, intervensi dan status. |
 
-## Example prompts
+## Contoh arahan
 
 - "Cari 10 kertas PubMed terbaharu tentang semaglutide dan hasil kardiovaskular, kemudian ringkaskan penemuan."
 - "Apakah pracetak arXiv terbaharu tentang penilaian retrieval-augmented generation?"
 - "Senaraikan ujian fasa 3 yang sedang merekrut untuk tirzepatide dan siapa penajanya."
 
-## Connect
+## Sambung
 
 Tambah URL ini pada klien MCP anda, dengan token API Apify sebagai Bearer token:
 
@@ -34,12 +34,12 @@ https://capable-coach--research-papers-mcp-server.apify.actor/mcp
 
 Atau gunakan pelayan Apify MCP: `https://mcp.apify.com?actors=capable_coach/research-papers-mcp-server`.
 
-## Hosted or self-hosted
+## Dihoskan atau di akaun anda
 
 - **Dihoskan (paling mudah):** gunakan URL di atas di [Apify](https://apify.com/capable_coach/research-papers-mcp-server). Tiada pemasangan, bayar setiap hasil.
-- **Self-hosted:** repositori ini ialah sumber penuh Apify Actor (TypeScript, Streamable HTTP pada `/mcp`). Deploy ke akaun Apify anda dengan `apify push`.
+- **Di akaun anda:** repositori ini ialah kod sumber penuh Apify Actor (TypeScript, Streamable HTTP pada `/mcp`). Terbitkan ke akaun Apify anda dengan `apify push`.
 
-### Claude Desktop / Cursor config
+### Konfigurasi Claude Desktop / Cursor
 
 ```json
 {
@@ -52,7 +52,7 @@ Atau gunakan pelayan Apify MCP: `https://mcp.apify.com?actors=capable_coach/rese
 }
 ```
 
-## Pricing
+## Harga
 
 Bayar setiap hasil, tiada langganan:
 
@@ -61,10 +61,10 @@ Bayar setiap hasil, tiada langganan:
 
 Carian yang mengembalikan 10 kertas berharga $0.02.
 
-## Data sources
+## Sumber data
 
 API awam rasmi sahaja: NCBI E-utilities (PubMed), API arXiv dan ClinicalTrials.gov API v2. Tiada kunci API diperlukan.
 
 Perlu eksport pukal? Lihat [PubMed Search API](https://apify.com/capable_coach/pubmed-search-scraper), [arXiv Scraper](https://apify.com/capable_coach/arxiv-papers-scraper) dan [ClinicalTrials.gov Scraper](https://apify.com/capable_coach/clinicaltrials-gov-scraper).
 
-Maintained by Jules Imbert. Questions or ideas? Open an issue in this repository.
+Diselenggara oleh Jules Imbert. Ada soalan atau idea? Buka isu dalam repositori ini.
