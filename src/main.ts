@@ -37,6 +37,21 @@ const first = (xml: string, tag: string) => {
     return m ? decode(m[1]) : null;
 };
 
+/** Year/Month/Day or MedlineDate from a PubDate or ArticleDate block. Numeric months become ISO dates. */
+function pubDateText(block: string): string | null {
+    if (!block) return null;
+    const year = first(block, 'Year');
+    const month = first(block, 'Month');
+    const day = first(block, 'Day');
+    if (year && month && /^\d+$/.test(month)) {
+        const mm = month.padStart(2, '0');
+        if (day && /^\d+$/.test(day)) return `${year}-${mm}-${day.padStart(2, '0')}`;
+        return `${year}-${mm}`;
+    }
+    const parts = [year, month, day].filter(Boolean);
+    return parts.join(' ') || first(block, 'MedlineDate');
+}
+
 // ---------- PubMed (NCBI E-utilities) ----------
 
 const EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils';
@@ -50,6 +65,8 @@ interface Paper {
     journal: string | null;
     published: string | null;
     doi: string | null;
+    /** Journal issue date when it differs from `published` (often a later print issue). */
+    journalDate?: string | null;
     meshTerms?: string[];
     categories?: string[];
     url: string;
@@ -75,8 +92,11 @@ async function searchPubmed(q: { query: string; maxResults: number; sort: 'relev
         });
         const authors = blocks(a, 'Author').map((b) => [first(b, 'ForeName'), first(b, 'LastName')].filter(Boolean).join(' ') || first(b, 'CollectiveName') || '').filter(Boolean);
         const doi = a.match(/<ArticleId IdType="doi">([^<]+)<\/ArticleId>/)?.[1] ?? a.match(/<ELocationID EIdType="doi"[^>]*>([^<]+)</)?.[1] ?? null;
-        const pubDate = a.match(/<PubDate>([\s\S]*?)<\/PubDate>/)?.[1] ?? '';
-        const published = [first(pubDate, 'Year'), first(pubDate, 'Month'), first(pubDate, 'Day')].filter(Boolean).join(' ') || first(pubDate, 'MedlineDate');
+        const journalDate = pubDateText(a.match(/<PubDate>([\s\S]*?)<\/PubDate>/)?.[1] ?? '');
+        const epub = pubDateText(a.match(/<ArticleDate DateType="Electronic">([\s\S]*?)<\/ArticleDate>/)?.[1] ?? '');
+        // pdat filtering follows the electronic date when PubMed has one. The journal
+        // PubDate is often a later print issue (sometimes the next year).
+        const published = epub ?? journalDate;
         return {
             source: 'pubmed',
             id: pmid,
@@ -85,6 +105,7 @@ async function searchPubmed(q: { query: string; maxResults: number; sort: 'relev
             authors,
             journal: first(a, 'Title'),
             published,
+            journalDate: journalDate && journalDate !== published ? journalDate : null,
             doi,
             meshTerms: blocks(a, 'DescriptorName').map(decode),
             url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`,
@@ -192,7 +213,36 @@ const TRIAL_EVENT = 'clinical-trial';
 
 const reply = (obj: Record<string, unknown>) => ({ content: [{ type: 'text' as const, text: JSON.stringify(obj) }], structuredContent: obj });
 
-function getServer() {
+/** Header set by Apify on each standby request. Required when the run is multi-tenant. */
+function actorRequestId(req: Request): string | undefined {
+    const header = req.headers['x-actor-request-id'];
+    const value = (Array.isArray(header) ? header[0] : header)?.trim();
+    return value || undefined;
+}
+
+/**
+ * Bill `count` events, then return how many results the caller is allowed to see.
+ * Outside pay-per-event mode the SDK accepts the call and reports `chargedCount: 0`
+ * without billing, so the full result set is returned. In pay-per-event mode a
+ * `count` charge can be only partly filled; never return more items than were charged.
+ */
+async function bill(eventName: string, count: number, requestId?: string): Promise<number> {
+    if (count <= 0) return 0;
+    const result = await Actor.charge({ eventName, count, requestId });
+    if (!Actor.getChargingManager().getPricingInfo().isPayPerEvent) return count;
+    return result.chargedCount;
+}
+
+function limited<T>(items: T[], paid: number, key: string, total: number | null): Record<string, unknown> {
+    const returned = items.slice(0, Math.max(0, paid));
+    const body: Record<string, unknown> = { totalMatches: total, returned: returned.length, [key]: returned };
+    if (returned.length < items.length) {
+        body.notice = 'The pay-per-event budget covered fewer results than the search found, so only charged results are included.';
+    }
+    return body;
+}
+
+function getServer(requestId?: string) {
     const server = new McpServer({ name: 'research-papers-mcp', version: '1.0.0' });
 
     server.registerTool(
@@ -212,8 +262,8 @@ function getServer() {
         },
         async ({ query, maxResults, sort, fromDate, toDate }) => {
             const r = await searchPubmed({ query, maxResults: maxResults ?? 10, sort: sort ?? 'relevance', fromDate, toDate });
-            if (r.papers.length) await Actor.charge({ eventName: PAPER_EVENT, count: r.papers.length });
-            return reply({ totalMatches: r.total, returned: r.papers.length, papers: r.papers });
+            const paid = await bill(PAPER_EVENT, r.papers.length, requestId);
+            return reply(limited(r.papers, paid, 'papers', r.total));
         },
     );
 
@@ -232,8 +282,8 @@ function getServer() {
         },
         async ({ query, maxResults, sort }) => {
             const r = await searchArxiv({ query, maxResults: maxResults ?? 10, sort: sort ?? 'relevance' });
-            if (r.papers.length) await Actor.charge({ eventName: PAPER_EVENT, count: r.papers.length });
-            return reply({ totalMatches: r.total, returned: r.papers.length, papers: r.papers });
+            const paid = await bill(PAPER_EVENT, r.papers.length, requestId);
+            return reply(limited(r.papers, paid, 'papers', r.total));
         },
     );
 
@@ -256,10 +306,15 @@ function getServer() {
             },
         },
         async ({ query, condition, intervention, status, maxResults }) => {
-            if (!query && !condition && !intervention) return reply({ error: 'Give at least one of query, condition or intervention.' });
+            if (!query && !condition && !intervention) {
+                return {
+                    isError: true,
+                    content: [{ type: 'text' as const, text: 'Give at least one of query, condition or intervention.' }],
+                };
+            }
             const r = await searchTrials({ query, condition, intervention, status, maxResults: maxResults ?? 10 });
-            if (r.trials.length) await Actor.charge({ eventName: TRIAL_EVENT, count: r.trials.length });
-            return reply({ totalMatches: r.total, returned: r.trials.length, trials: r.trials });
+            const paid = await bill(TRIAL_EVENT, r.trials.length, requestId);
+            return reply(limited(r.trials, paid, 'trials', r.total));
         },
     );
 
@@ -273,7 +328,7 @@ app.use(express.json());
 app.use(cors({ origin: '*', exposedHeaders: ['Mcp-Session-Id'] }));
 
 app.post('/mcp', async (req: Request, res: Response) => {
-    const server = getServer();
+    const server = getServer(actorRequestId(req));
     try {
         const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
         res.on('close', () => {
@@ -304,7 +359,7 @@ app.get('/', (req: Request, res: Response) => {
     res.type('text/plain').send('Research Papers MCP server (PubMed, arXiv, ClinicalTrials.gov). Connect your MCP client to the /mcp endpoint with your Apify token.\n');
 });
 
-const PORT = Number(process.env.APIFY_CONTAINER_PORT ?? process.env.ACTOR_WEB_SERVER_PORT ?? 3000);
+const PORT = Actor.config.get('containerPort');
 app.listen(PORT, () => log.info(`Research Papers MCP server listening on port ${PORT}`));
 
 process.on('SIGINT', async () => {

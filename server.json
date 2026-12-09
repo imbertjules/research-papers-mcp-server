@@ -1,12 +1,21 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.imbertjules/research-papers-mcp-server",
-  "description": "MCP server giving AI agents PubMed, arXiv and ClinicalTrials.gov search with real citations.",
+  "title": "Research MCP Server: PubMed, arXiv & ClinicalTrials",
+  "description": "Search PubMed, arXiv, and ClinicalTrials.gov. Returns citations, abstracts, and trial records.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/capable_coach/research-papers-mcp-server",
   "repository": {
     "url": "https://github.com/imbertjules/research-papers-mcp-server",
     "source": "github"
   },
-  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/imbertjules/research-papers-mcp-server/main/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
@@ -14,9 +23,17 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <your Apify API token>",
+          "description": "Apify API token, sent as a Bearer token. Create one in Apify Console under Settings, API & Integrations.",
           "isRequired": true,
-          "isSecret": true
+          "isSecret": true,
+          "value": "Bearer {apify_token}",
+          "variables": {
+            "apify_token": {
+              "description": "Your Apify API token.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
         }
       ]
     }
