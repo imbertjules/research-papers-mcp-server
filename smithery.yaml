@@ -1,0 +1,30 @@
+# Hosted Streamable HTTP server on Apify. Smithery reads name, target, and startCommand.
+# Display name, description, and icon are set in the Smithery panel; see listings/smithery.md.
+# Do not publish or deploy this server while the Apify Actor is in moderation.
+
+name: research-papers-mcp-server
+target: remote
+
+startCommand:
+  type: streamableHttp
+  url: https://capable-coach--research-papers-mcp-server.apify.actor/mcp
+  configSchema:
+    type: object
+    description: Apify API token for the hosted research-papers MCP server.
+    additionalProperties: false
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API token
+        description: >-
+          Full Authorization header value for the Apify standby URL, including
+          the Bearer prefix. Example: Bearer apify_api_xxxxxxxx. Create the
+          token in Apify Console under Settings, API & Integrations.
+        x-from:
+          header: Authorization
+        x-to:
+          header: Authorization
+  exampleConfig:
+    apifyToken: "Bearer apify_api_xxxxxxxxxxxxxxxxxxxxxxxx"
