@@ -1,12 +1,10 @@
-## Title
-
+# Title
 Research MCP Server: PubMed, arXiv & ClinicalTrials.gov
 
 ## Short description
-
 Pelayan MCP untuk ejen AI (Claude, ChatGPT, Cursor): akses terus ke kertas PubMed dengan abstrak & MeSH, pracetak arXiv dan kajian klinikal ClinicalTrials.gov. Sesuai untuk ulasan literatur, semakan bukti dan risikan persaingan biotek/farma.
 
-## Long description
+## Long description (README)
 
 # Research MCP Server: PubMed, arXiv & ClinicalTrials.gov
 

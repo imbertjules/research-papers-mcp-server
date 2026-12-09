@@ -1,12 +1,10 @@
-## Title
-
+# Title
 Research MCP 伺服器：PubMed、arXiv 與 ClinicalTrials.gov
 
 ## Short description
-
 供 Claude、ChatGPT、Cursor 等 AI 代理使用的 MCP 伺服器，直接存取 PubMed 論文（摘要與 MeSH）、arXiv 預印本及 ClinicalTrials.gov 臨床試驗，適合文獻回顧、證據查核與生技製藥競爭分析。
 
-## Long description
+## Long description (README)
 
 # Research MCP 伺服器：PubMed、arXiv 與 ClinicalTrials.gov
 

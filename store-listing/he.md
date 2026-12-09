@@ -1,12 +1,10 @@
-## Title
-
+# Title
 Research MCP Server: PubMed, arXiv ו-ClinicalTrials.gov
 
 ## Short description
-
 שרת MCP לסוכני AI (Claude, ChatGPT, Cursor): גישה ישירה למאמרי PubMed עם תקצירים ו-MeSH, פרפרינטים ב-arXiv ומחקרים קליניים ב-ClinicalTrials.gov. לסקירות ספרות, בדיקת ראיות ומודיעין תחרותי בביוטק ופארמה.
 
-## Long description
+## Long description (README)
 
 # Research MCP Server: PubMed, arXiv ו-ClinicalTrials.gov
 

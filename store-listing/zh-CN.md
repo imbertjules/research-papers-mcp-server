@@ -1,12 +1,10 @@
-## Title
-
+# Title
 Research MCP 服务器：PubMed、arXiv 与 ClinicalTrials.gov
 
 ## Short description
-
 面向 Claude、ChatGPT、Cursor 等 AI 智能体的 MCP 服务器，直连 PubMed 论文（摘要与 MeSH）、arXiv 预印本及 ClinicalTrials.gov 临床试验，适用于文献综述、循证核查与生物制药竞争分析。
 
-## Long description
+## Long description (README)
 
 # Research MCP 服务器：PubMed、arXiv 与 ClinicalTrials.gov
 

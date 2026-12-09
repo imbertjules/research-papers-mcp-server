@@ -1,12 +1,10 @@
-## Title
-
+# Title
 Research MCP Server: PubMed, arXiv และ ClinicalTrials.gov
 
 ## Short description
-
 เซิร์ฟเวอร์ MCP สำหรับเอเจนต์ AI (Claude, ChatGPT, Cursor) เข้าถึง PubMed พร้อมบทคัดย่อและ MeSH, พรีพรินต์ arXiv และการทดลองทางคลินิกจาก ClinicalTrials.gov เหมาะสำหรับทบทวนวรรณกรรม ตรวจหลักฐาน และวิเคราะห์คู่แข่งในไบโอเทค
 
-## Long description
+## Long description (README)
 
 # Research MCP Server: PubMed, arXiv และ ClinicalTrials.gov
 

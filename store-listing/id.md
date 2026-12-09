@@ -1,12 +1,10 @@
-## Title
-
+# Title
 Research MCP Server: PubMed, arXiv & ClinicalTrials.gov
 
 ## Short description
-
 Server MCP untuk agen AI (Claude, ChatGPT, Cursor): akses langsung ke makalah PubMed dengan abstrak & MeSH, pracetak arXiv, dan uji klinis ClinicalTrials.gov. Untuk tinjauan literatur, cek bukti, dan intelijen kompetitif biotek/farma.
 
-## Long description
+## Long description (README)
 
 # Research MCP Server: PubMed, arXiv & ClinicalTrials.gov
 

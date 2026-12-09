@@ -1,12 +1,10 @@
-## Title
-
+# Title
 Research MCP Server: PubMed, arXiv & ClinicalTrials.gov
 
 ## Short description
-
 Διακομιστής MCP για AI agents (Claude, ChatGPT, Cursor): άμεση πρόσβαση σε άρθρα PubMed με περιλήψεις και MeSH, προδημοσιεύσεις arXiv και κλινικές μελέτες ClinicalTrials.gov. Για συγκρίσεις βιβλιογραφίας, έλεγχο τεκμηρίων και ανταγωνιστική νοημοσύνη στο bio/pharma.
 
-## Long description
+## Long description (README)
 
 # Research MCP Server: PubMed, arXiv & ClinicalTrials.gov
 

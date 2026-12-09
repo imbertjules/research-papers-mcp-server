@@ -1,12 +1,10 @@
-## Title
-
+# Title
 Research MCP 서버: PubMed, arXiv, ClinicalTrials.gov
 
 ## Short description
-
 Claude, ChatGPT, Cursor 등 AI 에이전트용 MCP 서버. PubMed 논문(초록·MeSH), arXiv 프리프린트, ClinicalTrials.gov 임상시험에 바로 접근. 문헌 검토, 근거 확인, 바이오·제약 경쟁 분석에 적합합니다.
 
-## Long description
+## Long description (README)
 
 # Research MCP 서버: PubMed, arXiv, ClinicalTrials.gov
 

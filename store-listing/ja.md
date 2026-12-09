@@ -1,12 +1,10 @@
-## Title
-
+# Title
 Research MCP サーバー: PubMed、arXiv、ClinicalTrials.gov
 
 ## Short description
-
 AIエージェント（Claude、ChatGPT、Cursor など）向け MCP サーバー。PubMed の抄録・MeSH、arXiv プレプリント、ClinicalTrials.gov の臨床試験に直接アクセス。文献レビュー、エビデンス確認、バイオ・製薬の競合分析に。
 
-## Long description
+## Long description (README)
 
 # Research MCP サーバー: PubMed、arXiv、ClinicalTrials.gov
 
