@@ -3,7 +3,7 @@
   "name": "io.github.imbertjules/research-papers-mcp-server",
   "title": "Research MCP Server: PubMed, arXiv & ClinicalTrials",
   "description": "Search PubMed, arXiv, and ClinicalTrials.gov. Returns citations, abstracts, and trial records.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://apify.com/capable_coach/research-papers-mcp-server",
   "repository": {
     "url": "https://github.com/imbertjules/research-papers-mcp-server",
