@@ -1,5 +1,7 @@
 ![Research Papers MCP icon](icon.png)
 
+[![research-papers-mcp-server MCP server](https://glama.ai/mcp/servers/imbertjules/research-papers-mcp-server/badge)](https://glama.ai/mcp/servers/imbertjules/research-papers-mcp-server)
+
 Give an AI client **direct access to the scientific literature**: PubMed papers with full abstracts and MeSH terms, arXiv preprints with PDF links, and ClinicalTrials.gov studies. The server speaks **Streamable HTTP** MCP. It is meant for literature reviews, evidence checks, and research assistants in biomedicine, pharma, and computer science.
 
 Official public APIs only: [NCBI E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25501/) (PubMed), the [arXiv API](https://info.arxiv.org/help/api/index.html), and the [ClinicalTrials.gov API v2](https://clinicaltrials.gov/data-api/api). No separate NCBI or arXiv key is required. Calls to the hosted server use an Apify API token.
@@ -150,3 +152,7 @@ NCBI asks callers to send a tool name and to stay under a few requests per secon
 **Where is the token read in this repository?** It is not. Apify checks `Authorization` on the hosted URL before the process sees the request.
 
 **Who maintains it?** Jules Imbert. Questions and ideas: open an issue on the [GitHub repository](https://github.com/imbertjules/research-papers-mcp-server). The source is MIT licensed.
+
+## Try it on Glama
+
+This server is listed on [Glama](https://glama.ai/mcp/servers/imbertjules/research-papers-mcp-server). There you can browse its tools, check its quality score, and test it online with MCP Inspector before installing it.
