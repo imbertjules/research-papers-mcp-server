@@ -3,7 +3,7 @@
     "name": "research-papers-mcp-server",
     "title": "Research MCP Server: PubMed, arXiv & ClinicalTrials",
     "description": "MCP server that gives AI agents PubMed papers with abstracts, arXiv preprints and ClinicalTrials.gov studies.",
-    "version": "1.0",
+    "version": "1.0.2",
     "buildTag": "latest",
     "usesStandbyMode": true,
     "inputSchema": {
@@ -16,7 +16,7 @@
                 "title": "Self-test query",
                 "type": "string",
                 "editor": "textfield",
-                "description": "Health check only: one query run once against PubMed, arXiv and ClinicalTrials.gov, results go to the dataset. Leave empty for normal MCP use."
+                "description": "One-shot health check for manual runs only (not standby /mcp): one query against PubMed, arXiv and ClinicalTrials.gov, results go to the dataset. Ignored when the run starts in Server (standby) mode. Leave empty for normal MCP use."
             }
         },
         "required": []

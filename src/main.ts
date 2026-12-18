@@ -1,3 +1,5 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
+
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { Actor, log } from 'apify';
@@ -5,12 +7,22 @@ import cors from 'cors';
 import express, { type Request, type Response } from 'express';
 import { z } from 'zod';
 
+const SERVER_VERSION = '1.0.2';
+
+/** Apify sets this on each standby request. Multi-tenant charging requires it. */
+const requestIds = new AsyncLocalStorage<string | undefined>();
+
 await Actor.init();
+
+const standby = Actor.getEnv().metaOrigin === 'STANDBY';
 
 const UA = 'Mozilla/5.0 (compatible; research-papers-mcp/1.0; +https://apify.com/capable_coach)';
 
 async function getText(url: string): Promise<string> {
-    const res = await fetch(url, { headers: { 'user-agent': UA } });
+    const res = await fetch(url, {
+        headers: { 'user-agent': UA },
+        signal: AbortSignal.timeout(30_000),
+    });
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${new URL(url).host}`);
     return res.text();
 }
@@ -194,16 +206,28 @@ async function searchTrials(q: { query?: string; condition?: string; interventio
 
 // ---------- Self-test (normal run with input {"selfTest": "query"}) ----------
 
-const selfTestInput = await Actor.getInput<{ selfTest?: string }>();
-if (selfTestInput?.selfTest) {
-    const q = selfTestInput.selfTest;
-    const pm = await searchPubmed({ query: q, maxResults: 2, sort: 'relevance' });
-    await Actor.pushData({ tool: 'search_pubmed', total: pm.total, sample: pm.papers });
-    const ax = await searchArxiv({ query: q, maxResults: 2, sort: 'relevance' });
-    await Actor.pushData({ tool: 'search_arxiv', total: ax.total, sample: ax.papers });
-    const ct = await searchTrials({ query: q, maxResults: 2 });
-    await Actor.pushData({ tool: 'search_clinical_trials', total: ct.total, sample: ct.trials });
-    await Actor.exit();
+function singleHeader(value: string | string[] | undefined): string | undefined {
+    const raw = Array.isArray(value) ? value[0] : value;
+    const trimmed = raw?.trim();
+    return trimmed || undefined;
+}
+
+// Standby runs must bind / and /mcp immediately. Running the dataset self-test instead exits
+// before the HTTP server listens, so readiness times out and /mcp never responds.
+if (!standby) {
+    const selfTestInput = await Actor.getInput<{ selfTest?: string }>();
+    const selfTestQuery = selfTestInput?.selfTest?.trim();
+    if (selfTestQuery) {
+        const pm = await searchPubmed({ query: selfTestQuery, maxResults: 2, sort: 'relevance' });
+        await Actor.pushData({ tool: 'search_pubmed', total: pm.total, sample: pm.papers });
+        const ax = await searchArxiv({ query: selfTestQuery, maxResults: 2, sort: 'relevance' });
+        await Actor.pushData({ tool: 'search_arxiv', total: ax.total, sample: ax.papers });
+        const ct = await searchTrials({ query: selfTestQuery, maxResults: 2 });
+        await Actor.pushData({ tool: 'search_clinical_trials', total: ct.total, sample: ct.trials });
+        await Actor.exit();
+    }
+} else {
+    log.info('Standby mode: skipping input self-test and starting the MCP HTTP server.');
 }
 
 // ---------- MCP server ----------
@@ -213,22 +237,16 @@ const TRIAL_EVENT = 'clinical-trial';
 
 const reply = (obj: Record<string, unknown>) => ({ content: [{ type: 'text' as const, text: JSON.stringify(obj) }], structuredContent: obj });
 
-/** Header set by Apify on each standby request. Required when the run is multi-tenant. */
-function actorRequestId(req: Request): string | undefined {
-    const header = req.headers['x-actor-request-id'];
-    const value = (Array.isArray(header) ? header[0] : header)?.trim();
-    return value || undefined;
-}
-
 /**
  * Bill `count` events, then return how many results the caller is allowed to see.
  * Outside pay-per-event mode the SDK accepts the call and reports `chargedCount: 0`
  * without billing, so the full result set is returned. In pay-per-event mode a
  * `count` charge can be only partly filled; never return more items than were charged.
  */
-async function bill(eventName: string, count: number, requestId?: string): Promise<number> {
+async function bill(eventName: string, count: number): Promise<number> {
     if (count <= 0) return 0;
-    const result = await Actor.charge({ eventName, count, requestId });
+    const requestId = requestIds.getStore();
+    const result = await Actor.charge({ eventName, count, ...(requestId ? { requestId } : {}) });
     if (!Actor.getChargingManager().getPricingInfo().isPayPerEvent) return count;
     return result.chargedCount;
 }
@@ -242,8 +260,8 @@ function limited<T>(items: T[], paid: number, key: string, total: number | null)
     return body;
 }
 
-function getServer(requestId?: string) {
-    const server = new McpServer({ name: 'research-papers-mcp', version: '1.0.0' });
+function getServer() {
+    const server = new McpServer({ name: 'research-papers-mcp', version: SERVER_VERSION });
 
     server.registerTool(
         'search_pubmed',
@@ -262,7 +280,7 @@ function getServer(requestId?: string) {
         },
         async ({ query, maxResults, sort, fromDate, toDate }) => {
             const r = await searchPubmed({ query, maxResults: maxResults ?? 10, sort: sort ?? 'relevance', fromDate, toDate });
-            const paid = await bill(PAPER_EVENT, r.papers.length, requestId);
+            const paid = await bill(PAPER_EVENT, r.papers.length);
             return reply(limited(r.papers, paid, 'papers', r.total));
         },
     );
@@ -282,7 +300,7 @@ function getServer(requestId?: string) {
         },
         async ({ query, maxResults, sort }) => {
             const r = await searchArxiv({ query, maxResults: maxResults ?? 10, sort: sort ?? 'relevance' });
-            const paid = await bill(PAPER_EVENT, r.papers.length, requestId);
+            const paid = await bill(PAPER_EVENT, r.papers.length);
             return reply(limited(r.papers, paid, 'papers', r.total));
         },
     );
@@ -313,7 +331,7 @@ function getServer(requestId?: string) {
                 };
             }
             const r = await searchTrials({ query, condition, intervention, status, maxResults: maxResults ?? 10 });
-            const paid = await bill(TRIAL_EVENT, r.trials.length, requestId);
+            const paid = await bill(TRIAL_EVENT, r.trials.length);
             return reply(limited(r.trials, paid, 'trials', r.total));
         },
     );
@@ -328,21 +346,24 @@ app.use(express.json());
 app.use(cors({ origin: '*', exposedHeaders: ['Mcp-Session-Id'] }));
 
 app.post('/mcp', async (req: Request, res: Response) => {
-    const server = getServer(actorRequestId(req));
-    try {
-        const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
-        res.on('close', () => {
-            void transport.close();
-            void server.close();
-        });
-        await server.connect(transport);
-        await transport.handleRequest(req, res, req.body);
-    } catch (error) {
-        log.error('Error handling MCP request', { error: String(error) });
-        if (!res.headersSent) {
-            res.status(500).json({ jsonrpc: '2.0', error: { code: -32603, message: 'Internal server error' }, id: null });
+    const requestId = singleHeader(req.headers['x-actor-request-id']);
+    await requestIds.run(requestId, async () => {
+        const server = getServer();
+        try {
+            const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+            res.on('close', () => {
+                void transport.close();
+                void server.close();
+            });
+            await server.connect(transport);
+            await transport.handleRequest(req, res, req.body);
+        } catch (error) {
+            log.error('Error handling MCP request', { error: String(error) });
+            if (!res.headersSent) {
+                res.status(500).json({ jsonrpc: '2.0', error: { code: -32603, message: 'Internal server error' }, id: null });
+            }
         }
-    }
+    });
 });
 
 const notAllowed = (_req: Request, res: Response) => {
@@ -353,13 +374,13 @@ app.delete('/mcp', notAllowed);
 
 app.get('/', (req: Request, res: Response) => {
     if (req.headers['x-apify-container-server-readiness-probe']) {
-        res.end('ok\n');
+        res.status(200).type('text/plain').end('ok\n');
         return;
     }
     res.type('text/plain').send('Research Papers MCP server (PubMed, arXiv, ClinicalTrials.gov). Connect your MCP client to the /mcp endpoint with your Apify token.\n');
 });
 
-const PORT = Actor.config.get('containerPort');
+const PORT = Number(process.env.APIFY_CONTAINER_PORT ?? process.env.ACTOR_WEB_SERVER_PORT ?? Actor.config.get('containerPort') ?? 4321);
 app.listen(PORT, () => log.info(`Research Papers MCP server listening on port ${PORT}`));
 
 process.on('SIGINT', async () => {
