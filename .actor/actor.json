@@ -22,5 +22,6 @@
         "required": []
     },
     "dockerfile": "../Dockerfile",
-    "webServerMcpPath": "/mcp"
+    "webServerMcpPath": "/mcp",
+    "output": "./output_schema.json"
 }

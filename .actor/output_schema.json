@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Research MCP Server: PubMed, arXiv & ClinicalTrials",
+    "description": "Output schema of the Research MCP Server (PubMed, arXiv & ClinicalTrials)",
+    "properties": {
+        "results": {
+            "title": "Research search results",
+            "type": "string",
+            "description": "Items written by the self-test run: tool name (search_pubmed, search_arxiv, search_clinical_trials), total match count and up to two sample records (papers or clinical trials).",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
